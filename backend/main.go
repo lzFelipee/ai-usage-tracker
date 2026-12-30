@@ -153,7 +153,10 @@ func getDeveloperEvents(
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(events)
+
+	json.NewEncoder(w).Encode(map[string][]models.Event{
+		"items": events,
+	})
 }
 
 type ToolSummary struct {
