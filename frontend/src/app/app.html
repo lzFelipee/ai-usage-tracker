@@ -1,0 +1,166 @@
+
+<div class="dashboard">
+
+  <header class="main-header">
+    <div class="header-content">
+      <span class="brand-tag">AI & TECHNOLOGY</span>
+      <h1>AI Usage Tracker</h1>
+      <p>Acompanhe o consumo de ferramentas de inteligência artificial.</p>
+    </div>
+
+    <span class="status">
+      <span class="status-dot"></span>
+      Sistema online
+    </span>
+  </header>
+
+  <section class="filters">
+    <div class="filter-field">
+      <label>Developer ID</label>
+      <input
+        [(ngModel)]="developerId"
+        placeholder="Digite o Developer ID"
+      >
+    </div>
+
+    <div class="filter-field">
+      <label>Mês de referência</label>
+      <input
+        type="month"
+        [(ngModel)]="selectedMonth"
+      >
+    </div>
+
+    <button
+      class="filter-button"
+      type="button"
+      (click)="loadDashboard()"
+    >
+      Aplicar filtros
+    </button>
+  </section>
+
+  <section class="cards">
+
+    <article class="metric-card">
+      <div class="metric-icon orange">US$</div>
+      <p>Custo total</p>
+      <h2>
+        {{ summary ? (summary.total_cost_usd | number:'1.2-2') : 'Carregando...' }}
+        @if (summary) {
+          <span class="currency">USD</span>
+        }
+      </h2>
+    </article>
+
+    <article class="metric-card">
+      <div class="metric-icon blue">#</div>
+      <p>Total de eventos</p>
+      <h2>
+        {{ summary ? summary.total_events : 'Carregando...' }}
+      </h2>
+    </article>
+
+    <article class="metric-card">
+      <div class="metric-icon orange">◷</div>
+      <p>Última atividade</p>
+      <h2>
+        {{ summary?.last_activity
+          ? (summary?.last_activity | date:'dd/MM/yyyy')
+          : 'Nenhuma atividade' }}
+      </h2>
+    </article>
+
+  </section>
+
+  <section class="content-card">
+    <div class="section-heading">
+      <div>
+        <span class="section-label">ANÁLISE</span>
+        <h2>Consumo por ferramenta</h2>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Ferramenta</th>
+            <th>Quantidade</th>
+            <th>Custo (USD)</th>
+            <th>Eventos</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (tool of tools; track tool.name) {
+            <tr>
+              <td>
+                <span class="tool-name">{{ tool.name }}</span>
+              </td>
+              <td>{{ tool.data.total_quantity | number:'1.0-2' }}</td>
+              <td>{{ tool.data.total_cost_usd | number:'1.2-2' }}</td>
+              <td>
+                <span class="event-badge">
+                  {{ tool.data.total_events }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="empty-state">
+                Nenhum consumo encontrado.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content-card">
+    <div class="section-heading">
+      <div>
+        <span class="section-label">HISTÓRICO</span>
+        <h2>Eventos recentes</h2>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Ferramenta</th>
+            <th>Quantidade</th>
+            <th>Custo (USD)</th>
+            <th>Data e hora</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (event of events; track event.event_id) {
+            <tr>
+              <td>
+                <span class="tool-name">{{ event.tool }}</span>
+              </td>
+              <td>{{ event.quantity | number:'1.0-2' }}</td>
+              <td>{{ event.cost_usd | number:'1.2-2' }}</td>
+              <td>{{ event.timestamp | date:'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="empty-state">
+                Nenhum evento encontrado.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    AI Usage Tracker · Monitoramento de consumo de IA
+  </footer>
+
+</div>

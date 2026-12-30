@@ -1,0 +1,23 @@
+# Environment
+.env
+.env.*
+
+# LocalStack
+localstack-data/
+
+# Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Go
+backend/server
+backend/*.exe
+backend/coverage.out
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db

@@ -1,0 +1,41 @@
+
+services:
+  localstack:
+    image: localstack/localstack:latest
+    container_name: ai-usage-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: dynamodb
+      AWS_DEFAULT_REGION: us-east-1
+      DEBUG: "1"
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN}
+    volumes:
+      - "./localstack-data:/var/lib/localstack"
+      - "./localstack/init/ready.d:/etc/localstack/init/ready.d"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai-usage-backend
+    ports:
+      - "8080:8080"
+    environment:
+      DYNAMODB_ENDPOINT: http://localstack:4566
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+    depends_on:
+      - localstack
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ai-usage-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
